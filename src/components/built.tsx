@@ -49,7 +49,7 @@ const PROYECTOS: Record<Language, Proyecto[]> = {
         "built/ATLIA/ATLIA_Inicio.png",
       ],
       links: [
-        { label: "view project", href: "https://atlia-amber.vercel.app/" },
+        { label: "view project", href: "https://atlia.cl/" },
         { label: "view design", gallery: true },
       ],
     },
@@ -146,7 +146,7 @@ const PROYECTOS: Record<Language, Proyecto[]> = {
         "built/ATLIA/ATLIA_Inicio.png",
       ],
       links: [
-        { label: "ver proyecto", href: "https://atlia-amber.vercel.app/" },
+        { label: "ver proyecto", href: "https://atlia.cl/" },
         { label: "ver diseño", gallery: true },
       ],
     },
