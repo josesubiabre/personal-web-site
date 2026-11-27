@@ -5,6 +5,15 @@ import SobreMi from "@/components/sobre-mi";
 import Obras from "@/components/obras";
 import Built from "@/components/built";
 import Books from "@/components/books";
+import CookieConsent from "@/components/ui/cookie-consent";
+import {
+  GA_ID,
+  getConsent,
+  loadAnalytics,
+  setConsent,
+  trackPageView,
+  type Consent,
+} from "@/lib/analytics";
 
 type Language = "en" | "es";
 
@@ -52,6 +61,16 @@ export default function App() {
           : hash === "#books"
             ? "books"
             : "inicio";
+
+  // Analítica: solo se carga con consentimiento, y cada vista (hash) se
+  // registra como una página
+  const [consent, setConsentState] = useState<Consent>(getConsent);
+
+  useEffect(() => {
+    if (consent !== "granted") return;
+    loadAnalytics();
+    trackPageView(vista);
+  }, [consent, vista]);
 
   const labels = {
     works: lang === "en" ? "Works" : "Trabajos",
@@ -137,6 +156,16 @@ export default function App() {
         <IntroAnimation lang={lang} />
       ) : (
         <Obras lang={lang} />
+      )}
+
+      {GA_ID && consent === null && (
+        <CookieConsent
+          lang={lang}
+          onChoice={(value) => {
+            setConsent(value);
+            setConsentState(value);
+          }}
+        />
       )}
     </div>
   );
