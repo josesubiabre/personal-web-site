@@ -62,7 +62,7 @@ const PROYECTOS: Record<Language, Proyecto[]> = {
         "built/TechNewsDigest/Tech_News_Digest_Phone.png",
       ],
       links: [
-        { label: "view project", gallery: true },
+        { label: "view design", gallery: true },
         { label: "view code", href: "https://github.com/josesubiabre/morning-tech-digest" },
       ],
     },
